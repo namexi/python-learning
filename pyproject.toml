@@ -8,10 +8,11 @@ authors = [
 ]
 requires-python = ">=3.10.4"
 dependencies = [
-    "fastapi>=0.162.5",
-    "langgraph>=1.2.25",
-    "psycopg>=3.3.10",
-    "pydantic>=2.14.4",
+    "fastapi>=0.162.5,<0.163.0",
+    "langgraph>=1.2.25,<2.0.0",
+    "openai>=1.0.0,<2.0.0", 
+    "psycopg[binary,pool]>=3.3.10,<4.0.0",
+    "pydantic>=2.14.4,<3.0.0",
 ]
 
 [project.scripts]
@@ -42,6 +43,9 @@ typeCheckingMode = "standard"
 # 如果某些库没有类型存根，可以关闭此报告以避免干扰
 reportMissingTypeStubs = false
 
+[tool.pytest.ini_options]
+pythonpath = ["."]
+
 [build-system]
 requires = ["uv_build>=0.13.14,<0.14.0"]
 build-backend = "uv_build"
@@ -49,5 +53,6 @@ build-backend = "uv_build"
 [dependency-groups]
 dev = [
     "pyright>=1.1.414",
+    "pytest>=9.2.0",
     "ruff>=0.17.7",
 ]
