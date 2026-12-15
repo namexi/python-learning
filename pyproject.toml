@@ -36,7 +36,7 @@ select = [
 
 [tool.pyright]
 # 指定项目支持的 Python 版本
-pythonVersion = "3.12"
+pythonVersion = "3.15"
 # 设置类型检查模式："off", "basic", "standard", "strict"
 # "standard" 是一个不错的平衡起点，追求严格可选 "strict"
 typeCheckingMode = "standard"
