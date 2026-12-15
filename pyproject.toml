@@ -8,15 +8,20 @@ authors = [
 ]
 requires-python = ">=3.10.4"
 dependencies = [
-    "fastapi>=0.162.5,<0.163.0",
+    "fastapi[standard]>=0.162.5,<0.163.0",
     "langgraph>=1.2.25,<2.0.0",
-    "openai>=1.0.0,<2.0.0", 
+    "openai>=1.0.0,<2.0.0",
     "psycopg[binary,pool]>=3.3.10,<4.0.0",
     "pydantic>=2.14.4,<3.0.0",
+    "pydantic-settings>=2.15.0",
+    "python-dotenv>=1.2.4",
 ]
 
 [project.scripts]
 hell-world = "hell_world:main"
+
+[tool.fastapi]
+entrypoint = "main:app"
 
 [tool.ruff]
 # 设置行宽，通常与 formatter 保持一致
